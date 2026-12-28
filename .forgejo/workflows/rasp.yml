@@ -1,9 +1,9 @@
 ---
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 on:
-  schedule:
-    - cron: 0 6 * * 4
-      timezone: Europe/Amsterdam
+  # schedule:
+  #   - cron: 0 6 * * 4
+  #     timezone: Europe/Amsterdam
   workflow_dispatch:
 
 jobs:
