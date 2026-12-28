@@ -15,7 +15,7 @@ jobs:
     runs-on: k3s
 
     container:
-      image: git.sdam185.ijzr.nl/bschapendonk/rasp:main
+      image: git.sdam185.ijzr.nl/bschapendonk/runner:main
       credentials:
         username: bschapendonk
         password: ${{ secrets.PACKAGE_ACCESS_TOKEN }}
