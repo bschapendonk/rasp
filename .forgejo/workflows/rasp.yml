@@ -1,11 +1,8 @@
 ---
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 on:
-  push:
-    branches:
-      - main
   schedule:
-    - cron: 0 2 * * 0
+    - cron: 0 6 * * 4
       timezone: Europe/Amsterdam
   workflow_dispatch:
 
