@@ -1,0 +1,55 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: 0 2 * * 0
+      timezone: Europe/Amsterdam
+  workflow_dispatch:
+
+jobs:
+  rasp:
+    name: Build and publish rasp image
+    runs-on: k3s
+
+    container:
+      image: git.sdam185.ijzr.nl/bschapendonk/rasp:main
+      credentials:
+        username: bschapendonk
+        password: ${{ secrets.PACKAGE_ACCESS_TOKEN }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to container registry
+        if: forgejo.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: git.sdam185.ijzr.nl
+          username: bschapendonk
+          password: ${{ secrets.PACKAGE_ACCESS_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: git.sdam185.ijzr.nl/bschapendonk/rasp
+
+      - name: Build and push Docker image
+        id: build-and-push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: ${{ forgejo.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+  
