@@ -3,7 +3,7 @@ name: rasp
 on:
   workflow_dispatch:
   schedule:
-    - cron: 39 22 * * *
+    - cron: 39 22 * * 1
   pull_request:
     branches:
       - main
